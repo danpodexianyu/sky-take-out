@@ -9,7 +9,6 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
-    <groupId>com.example</groupId>
     <artifactId>sky-common</artifactId>
     <name>sky-common</name>
     <description>苍穹外卖公共模块</description>
