@@ -33,7 +33,7 @@ public class JwtTokenAdminInterceptor implements HandlerInterceptor {
         try {
             Claims claims = JwtUtil.parse(jwtProperties.getSecret(), token);
             Long empId = Long.valueOf(claims.get(JwtClaimsConstant.EMP_ID).toString());
-            log.info("[JwtTokenAdminInterceptor] 当前员工id: {}", empId);
+            log.info("[JwtTokenAdminInterceptor] current employee id: {}", empId);
             return true; // 验证成功, 放行
         } catch (Exception e) {
             response.setStatus(HttpStatus.SC_UNAUTHORIZED);

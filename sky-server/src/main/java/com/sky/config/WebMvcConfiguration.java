@@ -26,7 +26,7 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
 
     @Override
     protected void addInterceptors(@NonNull InterceptorRegistry registry) {
-        log.info("[WebMvcConfiguration] 开始注册自定义拦截器");
+        log.info("[WebMvcConfiguration] registering interceptors");
         registry.addInterceptor(jwtTokenAdminInterceptor).addPathPatterns("/admin/**").excludePathPatterns("/admin/login");
     }
 
