@@ -17,6 +17,11 @@ import springfox.documentation.service.ApiInfo;
 import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
 
+/**
+ * Spring MVC 配置类
+ * <p>
+ * 功能: 注册JWT拦截器, 配置Knife4j接口文档, 放行接口文档静态资源
+ */
 @Slf4j
 @Configuration
 public class WebMvcConfiguration extends WebMvcConfigurationSupport {
@@ -24,12 +29,24 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     @Autowired
     private JwtTokenAdminInterceptor jwtTokenAdminInterceptor;
 
+    /**
+     * 注册自定义拦截器
+     * <p>
+     * 添加JWT拦截器, 拦截/admin/**下的所有请求, 放行登录接口
+     *
+     * @param registry 拦截器注册器
+     */
     @Override
     protected void addInterceptors(@NonNull InterceptorRegistry registry) {
         log.info("[WebMvcConfiguration] registering interceptors");
         registry.addInterceptor(jwtTokenAdminInterceptor).addPathPatterns("/admin/**").excludePathPatterns("/admin/login");
     }
 
+    /**
+     * 通过knife4j生成接口文档
+     *
+     * @return Docket 文档配置实例
+     */
     @Bean
     public Docket docket() {
         ApiInfo apiInfo = new ApiInfoBuilder()
@@ -46,6 +63,11 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
                 .build();
     }
 
+    /**
+     * 设置静态资源
+     *
+     * @param registry 静态资源注册器
+     */
     @Override
     protected void addResourceHandlers(@NonNullDecl ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/doc.html").addResourceLocations("classpath:/META-INF/resources/");
