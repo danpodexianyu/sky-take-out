@@ -23,6 +23,11 @@
     </modules>
 
     <properties>
+        <java.version>21</java.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
         <mybatis.spring.version>2.2.0</mybatis.spring.version>
         <lombok.version>1.18.30</lombok.version>
         <fastjson.version>1.2.76</fastjson.version>
