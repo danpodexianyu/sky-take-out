@@ -2,10 +2,26 @@ package com.sky.util;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Date;
+import java.util.Map;
 
 public class JwtUtil {
+
+    public static String create(String secretKey, long ttl, Map<String, Object> claims) {
+        SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.HS256;
+
+        long expire = System.currentTimeMillis() + ttl;
+        Date expireDate = new Date(expire);
+
+        return Jwts.builder()
+                .setClaims(claims)
+                .signWith(signatureAlgorithm, secretKey.getBytes(StandardCharsets.UTF_8))
+                .setExpiration(expireDate)
+                .compact();
+    }
 
     /**
      * 解析token
