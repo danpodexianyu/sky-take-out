@@ -16,10 +16,15 @@ public class CommonResult<T> {
     private String message;
     private T data;
 
+    @SuppressWarnings("unused")
     private CommonResult() {
     }
 
     private CommonResult(Integer code, String message, T data) {
+        // 业务码不能为空
+        if (code == null) {
+            throw new IllegalArgumentException("Result code cannot be null");
+        }
         this.code = code;
         this.message = message;
         this.data = data;
@@ -27,6 +32,8 @@ public class CommonResult<T> {
 
     /**
      * 默认成功返回, 无返回数据
+     *
+     * @return 通用响应实体
      */
     public static <T> CommonResult<T> ok() {
         return new CommonResult<>(CommonResultCode.SUCCESS.getCode(), CommonResultCode.SUCCESS.getMessage(), null);
