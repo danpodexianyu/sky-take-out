@@ -8,8 +8,13 @@ spring:
       username: root
       password: 123456
 
+
 mybatis:
   mapper-locations: classpath:mapper/*.xml
   type-aliases-package: com.sky.entity
   configuration:
     map-underscore-to-camel-case: true
+
+sky:
+  jwt:
+    secret: 'Izygj1gpssmdDrGX2uIwuzI8Fg5yNglbw0qOWvopomg='

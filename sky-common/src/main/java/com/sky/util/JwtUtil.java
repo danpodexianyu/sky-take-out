@@ -13,7 +13,7 @@ public class JwtUtil {
     public static String create(String secretKey, long ttl, Map<String, Object> claims) {
         SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.HS256;
 
-        long expire = System.currentTimeMillis() + ttl;
+        long expire = System.currentTimeMillis() + (ttl * 1000);
         Date expireDate = new Date(expire);
 
         return Jwts.builder()
