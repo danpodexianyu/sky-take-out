@@ -10,6 +10,10 @@
     <name>sky-take-out</name>
     <description>黑马程序员苍穹外卖</description>
 
+    <modules>
+        <module>sky-starter-common</module>
+    </modules>
+
     <properties>
         <java.version>21</java.version>
         <maven.compiler.source>21</maven.compiler.source>
