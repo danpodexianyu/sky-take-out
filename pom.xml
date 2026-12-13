@@ -12,6 +12,8 @@
 
     <modules>
         <module>sky-starter-common</module>
+        <module>sky-model</module>
+        <module>sky-admin</module>
     </modules>
 
     <properties>
@@ -62,6 +64,18 @@
                 <version>${lombok.version}</version>
                 <scope>provided</scope>
             </dependency>
+
+            <dependency>
+                <groupId>com.sky</groupId>
+                <artifactId>sky-starter-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.sky</groupId>
+                <artifactId>sky-model</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
