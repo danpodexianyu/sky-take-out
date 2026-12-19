@@ -1,6 +1,7 @@
 package com.sky.common.result;
 
 import lombok.Getter;
+import org.apache.commons.lang3.Validate;
 
 /**
  * 统一响应包装类
@@ -21,10 +22,8 @@ public class CommonResult<T> {
     }
 
     private CommonResult(Integer code, String message, T data) {
-        // 业务码不能为空
-        if (code == null) {
-            throw new IllegalArgumentException("Result code cannot be null");
-        }
+        Validate.notNull(code, "Result code must be not null");
+
         this.code = code;
         this.message = message;
         this.data = data;
